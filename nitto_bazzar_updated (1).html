@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b3a">
+  <meta name="description" content="নিত্য বাজার — সাতক্ষীরায় নিত্যপ্রয়োজনীয় পণ্যের অর্ডার।">
+  <title>Nitto Bazzar | নিত্য বাজার</title>
+  <style>
+    :root{--green:#176b3a;--green-dark:#10532c;--mint:#eaf5ed;--ink:#17251b;--muted:#637268;--line:#dfe9e1;--bg:#f5f8f5;--white:#fff;--shadow:0 8px 24px rgba(20,65,35,.08)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;line-height:1.55}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit}
+    .wrap{width:min(100% - 28px,1000px);margin-inline:auto}
+    header{background:linear-gradient(135deg,var(--green-dark),var(--green));color:white;padding:22px 0}
+    .head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    h1{font-size:clamp(23px,5vw,32px);margin:0;line-height:1.2}
+    .tagline{margin:7px 0 0;color:#e3f4e8}
+    .head-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .head-actions a{background:#ffffff1c;border:1px solid #ffffff50;text-decoration:none;padding:9px 12px;border-radius:10px;font-weight:700}
+    main{padding:18px 0 36px}
+    .notice{background:var(--mint);border:1px solid #d4e9d9;border-radius:14px;padding:13px 15px;margin-bottom:18px}
+    .notice strong{color:var(--green-dark)}
+    section{margin:22px 0}
+    h2{font-size:21px;margin:0 0 12px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .muted{color:var(--muted);font-size:14px}
+    .category-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .category-btn{background:white;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;font-weight:700;min-height:54px}
+    .category-btn[aria-pressed="true"]{border-color:var(--green);background:var(--mint);color:var(--green-dark);box-shadow:inset 0 0 0 1px var(--green)}
+    .toolbar{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}
+    input,select,textarea{width:100%;padding:12px;border:1px solid #cfdbd1;border-radius:10px;background:white;color:var(--ink)}
+    input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #85c99a;outline-offset:2px}
+    .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:13px;box-shadow:var(--shadow)}
+    .product-emoji{font-size:32px}
+    .product-name{font-weight:800;margin:5px 0 2px}
+    .price{color:var(--green-dark);font-weight:800;margin:4px 0 10px}
+    .btn{border:0;border-radius:10px;background:var(--green);color:white;padding:10px 13px;font-weight:800}
+    .btn:hover{background:var(--green-dark)}
+    .btn.secondary{background:#eaf1eb;color:var(--green-dark)}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .product-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+    .product-actions .btn{flex:1}
+    .cart-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+    .qty-controls{display:flex;align-items:center;gap:7px}
+    .qty-controls button{width:30px;height:30px;border:1px solid var(--line);background:#f5f8f5;border-radius:8px;font-weight:900}
+    .total{display:flex;justify-content:space-between;gap:12px;font-weight:800;padding-top:12px}
+    .order-grid{display:grid;grid-template-columns:1fr;gap:12px}
+    label{display:block;font-weight:700;margin:8px 0 4px}
+    .help{font-size:13px;color:var(--muted);margin:4px 0 0}
+    .empty{padding:18px;text-align:center;color:var(--muted);background:white;border:1px dashed #cbd9ce;border-radius:12px}
+    footer{text-align:center;padding:22px 14px;color:var(--muted);font-size:14px}
+    @media(min-width:620px){.category-list{grid-template-columns:repeat(4,minmax(0,1fr))}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.toolbar{grid-template-columns:2fr 1fr}.order-grid{grid-template-columns:1fr 1fr}}
+    @media(min-width:850px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap head-row">
+    <div><h1>🛒 NITTO BAZZAR</h1><p class="tagline">নিত্যদিনের বাজার, এখন হাতের মুঠোয়</p></div>
+    <nav class="head-actions" aria-label="প্রধান লিংক">
+      <a href="#products">পণ্য দেখুন</a><a href="#order">অর্ডার করুন</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="notice">
+    <strong>📍 ডেলিভারি এলাকা:</strong> সাতক্ষীরা
+    &nbsp; | &nbsp; <strong>🚚 ডেলিভারি চার্জ:</strong> ৳৩০ প্রতি অর্ডার<br>
+    <strong>📞 যোগাযোগ:</strong> <a href="tel:01736126768">01736126768</a>
+  </div>
+
+  <section aria-labelledby="category-title">
+    <h2 id="category-title">পণ্যের বিভাগ</h2>
+    <div class="category-list" id="categories">
+      <button class="category-btn" type="button" data-category="সব" aria-pressed="true">🛍️ সব পণ্য</button>
+      <button class="category-btn" type="button" data-category="মুদি ও চাল-ডাল" aria-pressed="false">🌾 মুদি ও চাল-ডাল</button>
+      <button class="category-btn" type="button" data-category="শাকসবজি" aria-pressed="false">🥬 শাকসবজি</button>
+      <button class="category-btn" type="button" data-category="পেঁয়াজ-রসুন" aria-pressed="false">🧅 পেঁয়াজ-রসুন</button>
+      <button class="category-btn" type="button" data-category="মাছ ও মাংস" aria-pressed="false">🐟 মাছ ও মাংস</button>
+      <button class="category-btn" type="button" data-category="সাবান ও পাউডার" aria-pressed="false">🧼 সাবান ও পাউডার</button>
+      <button class="category-btn" type="button" data-category="ব্যক্তিগত পরিচর্যা" aria-pressed="false">🧴 ব্যক্তিগত পরিচর্যা</button>
+      <button class="category-btn" type="button" data-category="বিস্কুট ও খাবার" aria-pressed="false">🍪 বিস্কুট ও খাবার</button>
+      <button class="category-btn" type="button" data-category="সংসারের সামগ্রী" aria-pressed="false">🏠 সংসারের সামগ্রী</button>
+    </div>
+  </section>
+
+  <section id="products" aria-labelledby="products-title">
+    <div class="section-head"><h2 id="products-title">পণ্য তালিকা</h2><span class="muted" id="result-count">৪টি নমুনা পণ্য</span></div>
+    <p class="muted">দাম দোকান থেকে নিশ্চিত করে নিন। যেসব পণ্যের দাম দেওয়া নেই, অর্ডার পাঠানোর পর দোকান দাম জানাবে।</p>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="পণ্যের নাম লিখে খুঁজুন..." aria-label="পণ্য খুঁজুন">
+      <select id="sort" aria-label="পণ্য সাজান"><option value="default">ডিফল্ট সাজানো</option><option value="name">নাম অনুযায়ী</option></select>
+    </div>
+    <div class="products" id="product-list" aria-live="polite"></div>
+  </section>
+
+  <section class="card" id="cart" aria-labelledby="cart-title">
+    <h2 id="cart-title">🛒 আপনার বাজারের তালিকা</h2>
+    <div id="cart-items"><p class="empty">এখনো কোনো পণ্য যোগ করা হয়নি। পণ্যের পাশে “তালিকায় যোগ” চাপুন।</p></div>
+    <div class="total"><span>ডেলিভারি চার্জ</span><span>৳৩০</span></div>
+    <div class="total"><span>মোট পণ্যের দাম</span><span id="subtotal">দাম নিশ্চিত হবে</span></div>
+  </section>
+
+  <section class="card" id="order" aria-labelledby="order-title">
+    <h2 id="order-title">অর্ডার করতে যোগাযোগ করুন</h2>
+    <p class="muted">তথ্য পূরণ করে WhatsApp-এ অর্ডার পাঠান। WhatsApp না থাকলে ফোনে অর্ডার করতে পারেন।</p>
+    <form id="order-form">
+      <div class="order-grid">
+        <div><label for="customer-name">আপনার নাম *</label><input id="customer-name" name="name" required maxlength="80" autocomplete="name" placeholder="নাম লিখুন"></div>
+        <div><label for="customer-phone">মোবাইল নম্বর *</label><input id="customer-phone" name="phone" required inputmode="tel" pattern="[0-9+ -]{8,18}" maxlength="18" autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+      </div>
+      <label for="customer-address">সম্পূর্ণ ঠিকানা *</label><textarea id="customer-address" name="address" required maxlength="300" rows="3" placeholder="গ্রাম/এলাকা, ইউনিয়ন/উপজেলা, সাতক্ষীরা"></textarea>
+      <label for="payment">পেমেন্ট পদ্ধতি</label>
+      <select id="payment" name="payment"><option value="ক্যাশ অন ডেলিভারি">ক্যাশ অন ডেলিভারি</option><option value="বিকাশ (দোকানের সঙ্গে নিশ্চিত করে)">বিকাশ (দোকানের সঙ্গে নিশ্চিত করে)</option><option value="নগদ (দোকানের সঙ্গে নিশ্চিত করে)">নগদ (দোকানের সঙ্গে নিশ্চিত করে)</option></select>
+      <p class="help">বিকাশ নম্বর: 01873630736। টাকা পাঠানোর আগে দোকানের সঙ্গে নম্বর ও মোট টাকা নিশ্চিত করুন। নগদের নম্বর এখানে দেওয়া নেই—দোকান থেকে জেনে নিন।</p>
+      <p id="form-error" class="help" role="alert"></p>
+      <button class="btn" type="submit">WhatsApp-এ অর্ডার পাঠান</button>
+      <a class="btn secondary" style="display:inline-block;text-decoration:none;margin:8px 0 0" href="tel:01736126768">ফোন করে অর্ডার করুন</a>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="admin-title">
+    <h2 id="admin-title">অ্যাডমিন ও অর্ডার ব্যবস্থাপনা</h2>
+    <p class="muted">এই ফাইলটি গ্রাহকের জন্য অর্ডার পাঠানোর ওয়েবসাইট। নিরাপদ অ্যাডমিন লগইন, দুই অ্যাডমিনের আলাদা অনুমতি, পণ্যের দাম/ছবি পরিবর্তন এবং অর্ডার সংরক্ষণের জন্য সার্ভার ও ডেটাবেস লাগবে। শুধু HTML ফাইলে পাসওয়ার্ড রাখা নিরাপদ নয়।</p>
+  </section>
+</main>
+<footer>© <span id="year"></span> Nitto Bazzar — সাতক্ষীরা</footer>
+
+<script>
+(() => {
+  "use strict";
+  const CONTACT_NUMBER = "8801736126768"; // WhatsApp-এর আন্তর্জাতিক ফরম্যাট
+  const DELIVERY_FEE = 30;
+  const products = [
+    {id:"onion",name:"পেঁয়াজ",emoji:"🧅",category:"পেঁয়াজ-রসুন"},
+    {id:"garlic",name:"রসুন",emoji:"🧄",category:"পেঁয়াজ-রসুন"},
+    {id:"rice",name:"চাল",emoji:"🍚",category:"মুদি ও চাল-ডাল"},
+    {id:"soap",name:"সাবান",emoji:"🧼",category:"সাবান ও পাউডার"}
+  ];
+  const cart = new Map();
+  let activeCategory = "সব";
+  const $ = id => document.getElementById(id);
+  const bn = value => new Intl.NumberFormat("bn-BD").format(value);
+
+  function renderProducts() {
+    const term = $("search").value.trim().toLocaleLowerCase("bn");
+    let shown = products.filter(p =>
+      (activeCategory === "সব" || p.category === activeCategory) &&
+      p.name.toLocaleLowerCase("bn").includes(term)
+    );
+    if ($("sort").value === "name") shown.sort((a,b) => a.name.localeCompare(b.name,"bn"));
+    $("result-count").textContent = `${bn(shown.length)}টি পণ্য`;
+    $("product-list").innerHTML = shown.length ? shown.map(p => `
+      <article class="card">
+        <div class="product-emoji" aria-hidden="true">${p.emoji}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="muted">${p.category}</div>
+        <p class="price">দাম দোকান থেকে নিশ্চিত হবে</p>
+        <div class="product-actions">
+          <button class="btn" type="button" data-add="${p.id}" aria-label="${p.name} তালিকায় যোগ করুন">তালিকায় যোগ</button>
+        </div>
+      </article>`).join("") : `<div class="empty" style="grid-column:1/-1">কোনো পণ্য পাওয়া যায়নি।</div>`;
+  }
+
+  function renderCart() {
+    const entries = [...cart.entries()];
+    $("cart-items").innerHTML = entries.length ? entries.map(([id,qty]) => {
+      const p = products.find(item => item.id === id);
+      return `<div class="cart-row">
+        <div><strong>${p.emoji} ${p.name}</strong><div class="muted">দাম দোকান থেকে নিশ্চিত হবে</div></div>
+        <div class="qty-controls">
+          <button type="button" data-change="${id}" data-delta="-1" aria-label="${p.name} কমান">−</button>
+          <strong>${bn(qty)}</strong>
+          <button type="button" data-change="${id}" data-delta="1" aria-label="${p.name} বাড়ান">+</button>
+        </div>
+      </div>`;
+    }).join("") : `<p class="empty">এখনো কোনো পণ্য যোগ করা হয়নি। পণ্যের পাশে “তালিকায় যোগ” চাপুন।</p>`;
+    $("subtotal").textContent = entries.length ? "দোকান দাম নিশ্চিত করবে" : "—";
+  }
+
+  $("categories").addEventListener("click", event => {
+    const button = event.target.closest("button[data-category]");
+    if (!button) return;
+    activeCategory = button.dataset.category;
+    $("categories").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+    renderProducts();
+  });
+  $("product-list").addEventListener("click", event => {
+    const button = event.target.closest("button[data-add]");
+    if (!button) return;
+    const id = button.dataset.add;
+    cart.set(id, Math.min(99, (cart.get(id) || 0) + 1));
+    renderCart();
+    button.textContent = "যোগ হয়েছে ✓";
+    window.setTimeout(() => { if (button.isConnected) button.textContent = "তালিকায় যোগ"; }, 900);
+  });
+  $("cart-items").addEventListener("click", event => {
+    const button = event.target.closest("button[data-change]");
+    if (!button) return;
+    const id = button.dataset.change;
+    const next = (cart.get(id) || 0) + Number(button.dataset.delta);
+    if (next <= 0) cart.delete(id); else cart.set(id, Math.min(99,next));
+    renderCart();
+  });
+  $("search").addEventListener("input", renderProducts);
+  $("sort").addEventListener("change", renderProducts);
+  $("order-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const error = $("form-error");
+    error.textContent = "";
+    if (!cart.size) { error.textContent = "অর্ডার পাঠানোর আগে অন্তত একটি পণ্য তালিকায় যোগ করুন।"; $("cart").scrollIntoView({behavior:"smooth"}); return; }
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get("name") || "").trim();
+    const phone = String(form.get("phone") || "").trim();
+    const address = String(form.get("address") || "").trim();
+    if (!name || !phone || !address) { error.textContent = "নাম, মোবাইল নম্বর ও ঠিকানা পূরণ করুন।"; return; }
+    const lines = [...cart.entries()].map(([id,qty]) => {
+      const p = products.find(item => item.id === id);
+      return `• ${p.name} — ${bn(qty)} পরিমাণ`;
+    });
+    const message = [
+      "নতুন অর্ডার — Nitto Bazzar",
+      `নাম: ${name}`,`মোবাইল: ${phone}`,`ঠিকানা: ${address}`,
+      "পণ্য:",...lines,
+      `ডেলিভারি চার্জ: ৳${bn(DELIVERY_FEE)}`,
+      "পণ্যের দাম: দোকান থেকে নিশ্চিত করতে হবে",
+      `পেমেন্ট: ${form.get("payment")}`,
+      "দয়া করে মোট দাম ও ডেলিভারির সময় নিশ্চিত করুন।"
+    ].join("\n");
+    const url = `https://wa.me/${CONTACT_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(url,"_blank","noopener,noreferrer");
+  });
+  $("year").textContent = new Date().getFullYear();
+  renderProducts();
+  renderCart();
+})();
+</script>
+</body>
+</html>
