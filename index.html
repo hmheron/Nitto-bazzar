@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>নিত্য বাজার</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f1;font-family:Arial,sans-serif;color:#222}
+header{background:#087b43;color:white;padding:22px;text-align:center}
+header h1{margin:0}
+.search{width:92%;padding:13px;margin:15px 4%;border:1px solid #ddd;border-radius:10px}
+h2{padding:0 15px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.item{background:white;padding:14px;border-radius:12px;text-align:center}
+.pic{font-size:42px}
+.price{color:#078344;font-weight:bold}
+button{background:#087b43;color:white;border:0;padding:10px;border-radius:8px}
+.item button{width:100%}
+.cart{background:white;margin:14px;padding:15px;border-radius:12px}
+.cart p{display:flex;justify-content:space-between}
+.order{width:100%;padding:14px;font-size:16px}
+input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
+footer{text-align:center;padding:20px;color:#555}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🛒 নিত্য বাজার</h1>
+<p>আপনার প্রতিদিনের বাজার এখন অনলাইনে</p>
+</header>
+
+<input class="search" id="search" placeholder="পণ্য খুঁজুন..." oninput="showProducts()">
+
+<h2>আমাদের পণ্য</h2>
+<div class="products" id="products"></div>
+
+<div class="cart">
+<h2>🛒 আপনার কার্ট</h2>
+<div id="cart">এখনো কোনো পণ্য যোগ করেননি</div>
+<h3 id="total">মোট: ০ টাকা</h3>
+
+<h3>ডেলিভারি তথ্য</h3>
+<input id="name" placeholder="আপনার নাম">
+<input id="phone" placeholder="মোবাইল নম্বর">
+<textarea id="address" placeholder="সম্পূর্ণ ঠিকানা"></textarea>
+<button class="order" onclick="orderNow()">অর্ডার করুন</button>
+</div>
+
+<footer>
+নিত্য বাজার © ২০২৬<br>
+যোগাযোগ: 01736126768
+</footer>
+
+<script>
+const items=[
+{name:"চাল",price:65,icon:"🍚"},
+{name:"আলু",price:35,icon:"🥔"},
+{name:"পেঁয়াজ",price:60,icon:"🧅"},
+{name:"টমেটো",price:50,icon:"🍅"},
+{name:"ডিম",price:15,icon:"🥚"},
+{name:"দুধ",price:90,icon:"🥛"},
+{name:"আপেল",price:180,icon:"🍎"},
+{name:"কলা",price:60,icon:"🍌"}
+];
+
+let cart=[];
+
+function showProducts(){
+let q=document.getElementById("search").value;
+document.getElementById("products").innerHTML=
+items.filter(p=>p.name.includes(q)).map((p,i)=>`
+<div class="item">
+<div class="pic">${p.icon}</div>
+<h3>${p.name}</h3>
+<p class="price">${p.price} টাকা</p>
+<button onclick="addCart('${p.name}')">কার্টে যোগ করুন</button>
+</div>`).join("");
+}
+
+function addCart(name){
+let p=items.find(x=>x.name===name);
+let old=cart.find(x=>x.name===name);
+if(old) old.qty++;
+else cart.push({...p,qty:1});
+showCart();
+}
+
+function showCart(){
+let total=0;
+document.getElementById("cart").innerHTML=cart.length?
+cart.map((p,i)=>{
+total+=p.price*p.qty;
+return `<p>${p.name} × ${p.qty}
+<button onclick="removeItem(${i})">বাদ দিন</button>
+${p.price*p.qty} টাকা</p>`;
+}).join(""):"এখনো কোনো পণ্য যোগ করেননি";
+document.getElementById("total").innerText="মোট: "+total+" টাকা";
+}
+
+function removeItem(i){
+cart.splice(i,1);
+showCart();
+}
+
+function orderNow(){
+let name=document.getElementById("name").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let address=document.getElementById("address").value.trim();
+if(!cart.length)return alert("আগে পণ্য যোগ করুন");
+if(!name||!phone||!address)return alert("সব তথ্য পূরণ করুন");
+
+let total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+let msg="নিত্য বাজার অর্ডার%0Aনাম: "+encodeURIComponent(name)+
+"%0Aমোবাইল: "+encodeURIComponent(phone)+
+"%0Aঠিকানা: "+encodeURIComponent(address)+
+"%0Aপণ্য: "+encodeURIComponent(cart.map(p=>p.name+" × "+p.qty).join(", "))+
+"%0Aমোট: "+total+" টাকা";
+window.location.href="https://wa.me/8801736126768?text="+msg;
+}
+
+showProducts();
+</script>
+</body>
+</html>
